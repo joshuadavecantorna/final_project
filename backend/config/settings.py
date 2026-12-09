@@ -66,6 +66,8 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # Custom Role-Based Access Control middleware (must run *after* auth).
     "app.middleware.RBACMiddleware",
+    # Audit logging + API rate limiting middleware.
+    "app.audit.AuditMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"

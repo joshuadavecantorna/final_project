@@ -373,6 +373,37 @@ class Submission(models.Model):
         return reverse("submission_download", args=[self.pk])
 
 
+class AuditLog(models.Model):
+    """Immutable security audit trail for privileged administrative actions.
+
+    Records who performed what action, on which path, from which IP, and when.
+    Append-only by design: there are no update/delete pathways on this model.
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="audit_entries",
+    )
+    action = models.CharField(max_length=10)  # POST / PUT / DELETE / PATCH
+    path = models.CharField(max_length=300)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    user_agent = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["user", "-created_at"]),
+            models.Index(fields=["-created_at"]),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user} {self.action} {self.path} @ {self.created_at}"
+
+
 def compute_risk(profile: StudentProfile, approved_hours: float, pending_logs: int,
                  rejected_submissions: int = 0) -> str:
     return profile.risk_status(

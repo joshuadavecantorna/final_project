@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views
+from . import reporting
 
 urlpatterns = [
     # Public / auth
@@ -60,5 +61,17 @@ urlpatterns = [
         "submissions/<int:pk>/download/",
         views.submission_download,
         name="submission_download",
+    ),
+
+    # Advisor reporting engine (PDF / CSV exports)
+    path(
+        "advisor/reports/<int:pk>/csv/",
+        reporting.student_report_csv,
+        name="student_report_csv",
+    ),
+    path(
+        "advisor/reports/<int:pk>/pdf/",
+        reporting.student_report_pdf,
+        name="student_report_pdf",
     ),
 ]

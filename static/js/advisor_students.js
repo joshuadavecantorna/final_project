@@ -47,8 +47,14 @@
           esc(s.required_hours) + "h</td>" +
           '<td class="small"><span class="badge text-bg-light border">' + esc(s.pending_logs) + "</span></td>" +
           "<td>" + OJT.riskBadge(risk, s.risk_label) + "</td>" +
-          '<td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="' +
-          esc(logsUrl) + "?student=" + encodeURIComponent(s.student_number) + '">Logs</a></td>' +
+          '<td class="text-end text-nowrap">' +
+          '<a class="btn btn-sm btn-outline-primary" href="' +
+          esc(logsUrl) + "?student=" + encodeURIComponent(s.student_number) + '">Logs</a> ' +
+          '<a class="btn btn-sm btn-outline-success" href="/advisor/reports/' +
+          esc(s.id) + '/csv/">CSV</a> ' +
+          '<a class="btn btn-sm btn-outline-danger" href="/advisor/reports/' +
+          esc(s.id) + '/pdf/">PDF</a>' +
+          "</td>" +
           "</tr>"
         );
       })
